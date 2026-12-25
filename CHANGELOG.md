@@ -10,11 +10,17 @@
 
 ## Version History
 
+### Pending Release
+
+### v2.17.0 - 2026-11-17
+
+- :bug: The configured `URL` was requested with the global `fetch`, so a Layer could be pointed at an internal address - requests now go through `@tak-ps/node-safeurl`, which refuses internal addresses and checks every redirect
+- :arrow_up: Update `@tak-ps/node-safeurl` to v1.11.0 - guards the connect address against DNS rebinding and drops credential headers on a cross-origin redirect
+- :rocket: Pass the tag name to the release workflow through the environment & add a `.dockerignore`
+
 ### v2.16.0
 
 - :arrow_up: Update Core Dependencies
-
-### Pending Release
 
 ### v2.15.0 - 2026-11-17
 

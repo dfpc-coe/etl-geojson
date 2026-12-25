@@ -1,7 +1,7 @@
 import hash from 'object-hash';
 import { Feature } from '@tak-ps/node-cot';
 import { Static, Type, TSchema } from '@sinclair/typebox';
-import ETL, { Event, SchemaType, handler as internal, local, DataFlowType, InvocationType } from '@tak-ps/etl';
+import ETL, { Event, SchemaType, handler as internal, local, DataFlowType, InvocationType, fetch } from '@tak-ps/etl';
 
 const Environment = Type.Object({
     URL: Type.String(),
@@ -65,7 +65,8 @@ export default class Task extends ETL {
 
         const res = await fetch(url, {
             method: 'GET',
-            headers
+            headers,
+            timeout: 0
         });
 
         const body: unknown = await res.json();
